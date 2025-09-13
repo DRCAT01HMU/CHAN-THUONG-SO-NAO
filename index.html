@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Toàn Diện Về Chấn Thương Sọ Não (TBI)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* A lighter, softer blue-gray */
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; /* A more vibrant blue */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2563eb;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        
+        .content-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .content-card.is-visible {
+             opacity: 1;
+             transform: translateY(0);
+        }
+
+        .sidebar-link.active {
+            background-color: #eff6ff; /* blue-50 */
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+            border-left: 3px solid #2563eb;
+        }
+        
+        .sidebar-link {
+             padding: 8px 16px;
+             border-left: 3px solid transparent;
+             transition: all 0.2s ease-in-out;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+            background-size: 200% 200%;
+            animation: gradient-flow 15s ease infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 10vw;
+            font-weight: 800; /* Extra bold */
+            color: rgba(203, 213, 225, 0.4); /* slate-300 with 40% opacity */
+            z-index: 10; /* Above content cards, below header/button */
+            pointer-events: none; /* Make it unclickable */
+            white-space: nowrap; /* Prevent line breaks */
+            user-select: none; /* Prevent text selection */
+        }
+    </style>
+</head>
+
+<body class="text-slate-800">
+
+    <!-- Watermark -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <!-- Header -->
+    <header class="hero-gradient text-white shadow-lg sticky top-0 z-20">
+        <div class="container mx-auto px-6 py-6 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">Cẩm Nang Toàn Diện Về Chấn Thương Sọ Não</h1>
+            <p class="mt-2 text-lg text-blue-100">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật</p>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 py-10 flex flex-col lg:flex-row gap-10">
+        <!-- Sidebar Navigation -->
+        <aside class="lg:w-1/4 lg:sticky lg:top-28 self-start z-10">
+            <div class="bg-white p-4 rounded-lg shadow-sm">
+                <h2 class="font-bold text-lg mb-4 text-slate-800 pl-4">Điều hướng</h2>
+                <nav>
+                    <ul class="space-y-1" id="sidebar-nav">
+                        <li><a href="#dai-cuong" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">I. Đại cương & Dịch tễ</a></li>
+                        <li><a href="#sinh-ly-benh" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">II. Sinh lý bệnh & Cơ chế</a></li>
+                        <li><a href="#chan-doan" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">III. Chẩn đoán & Đánh giá</a></li>
+                        <li><a href="#ton-thuong-cu-the" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">IV. Các loại tổn thương</a></li>
+                        <li><a href="#dieu-tri" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">V. Điều trị</a></li>
+                        <li><a href="#bien-chung" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">VI. Biến chứng</a></li>
+                        <li><a href="#tien-luong" class="sidebar-link block text-slate-600 hover:bg-slate-100 rounded-r-md">VII. Tiên lượng</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="lg:w-3/4 space-y-12 relative z-10">
+            <!-- Section I: Đại cương & Dịch tễ học -->
+            <section id="dai-cuong" class="content-card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                    <svg class="h-8 w-8 mr-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A11.953 11.953 0 0112 13.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0021 12c0-1.078-.167-2.112-.468-3.082" />
+                    </svg>
+                    I. Đại cương & Dịch tễ học
+                </h2>
+                <div class="table-responsive">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr>
+                                <th class="px-6 py-3 w-1/4">Khía cạnh</th>
+                                <th class="px-6 py-3 w-3/4">Nội dung chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Tầm quan trọng</td><td class="px-6 py-4"><ul class="list-disc pl-5 space-y-1"><li>Là nguyên nhân tử vong hàng đầu do chấn thương.</li><li>Gây ra gánh nặng lớn về kinh tế và xã hội do di chứng tàn tật.</li></ul></td></tr>
+                            <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Dịch tễ học</td><td class="px-6 py-4"><ul class="list-disc pl-5 space-y-1"><li><b>Tỷ lệ mắc (Châu Âu):</b> ~262/100.000 dân/năm.</li><li><b>Nguyên nhân chính:</b> Tai nạn giao thông (~60%), ngã (~32%).</li><li><b>Đối tượng chính:</b> Người trẻ (nam > nữ, do TNGT) và người già (do ngã, thường dùng thuốc chống đông).</li></ul></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Section II: Sinh lý bệnh & Cơ chế -->
+            <section id="sinh-ly-benh" class="content-card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                    <svg class="h-8 w-8 mr-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                       <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 15.75L3 16.5m0 0L2.25 12l.75 4.5M3 16.5h13.5m0 0L18 21m-1.5-4.5L16.5 12M12 3v13.5" />
+                    </svg>
+                    II. Sinh lý bệnh & Cơ chế
+                </h2>
+                <div class="table-responsive">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100"><tr><th class="px-6 py-3 w-1/4">Khía cạnh</th><th class="px-6 py-3 w-3/4">Nội dung chi tiết</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Tổn thương Nguyên phát vs. Thứ phát</td><td class="px-6 py-4"><b>Nguyên phát:</b> Xảy ra ngay lúc chấn thương (dập não, DAI). Không thể hồi phục.<br><b>Thứ phát:</b> Xảy ra sau đó (phút, giờ, ngày) do các hậu quả của tổn thương nguyên phát (phù não, thiếu máu, tăng ICP). <b>Có thể phòng ngừa và điều trị.</b></td></tr>
+                            <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Học thuyết Monro-Kellie & Tưới máu não</td><td class="px-6 py-4"><b>Học thuyết:</b> Hộp sọ là một thể tích không đổi (V<sub>não</sub> + V<sub>máu</sub> + V<sub>DNT</sub> = Hằng số). Khi một thành phần tăng, các thành phần khác phải giảm để bù trừ.<br><b>Công thức tưới máu não:</b> <code class="bg-slate-200 px-2 py-1 rounded">CPP = MAP - ICP</code>. Mục tiêu CPP 60-70 mmHg.</td></tr>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Sinh cơ học</td><td class="px-6 py-4"><ul class="list-disc pl-5 space-y-1"><li><b>Va đập (Impact):</b> Gây dập não Coup-Contrecoup.</li><li><b>Quán tính (Inertial):</b> Lực gia tốc/giảm tốc và lực xoay gây ra Tổn thương sợi trục lan tỏa (DAI).</li></ul></td></tr>
+                            <tr class="bg-slate-50 hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">"Kẻ thù" của não bị chấn thương</td><td class="px-6 py-4">Các yếu tố gây tổn thương não thứ phát toàn thân cần phải được xử trí ngay lập tức:<br><span class="font-bold text-red-600">1. Tụt huyết áp (SBP < 90 mmHg)</span><br><span class="font-bold text-red-600">2. Thiếu oxy (SpO₂ < 90%)</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section III: Chẩn đoán & Đánh giá -->
+            <section id="chan-doan" class="content-card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                     <svg class="h-8 w-8 mr-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    III. Chẩn đoán & Đánh giá
+                </h2>
+                <div class="table-responsive">
+                    <table class="w-full text-sm text-left text-slate-600">
+                         <thead class="text-xs text-slate-700 uppercase bg-slate-100"><tr><th class="px-6 py-3 w-1/4">Công cụ</th><th class="px-6 py-3 w-3/4">Mô tả & Ý nghĩa</th></tr></thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Thang điểm Glasgow (GCS)</td><td class="px-6 py-4">Đánh giá mức độ hôn mê qua Mở mắt (E), Lời nói (V), Vận động (M).<br><b>Nặng: ≤ 8</b> | <b>Trung bình: 9-12</b> | <b>Nhẹ: 13-15</b>.<br><span class="text-red-600 font-medium">GCS ≤ 8 là chỉ định đặt nội khí quản.</span></td></tr>
+                            <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Đồng tử</td><td class="px-6 py-4">Kích thước, sự đối xứng và phản xạ ánh sáng là dấu hiệu quan trọng của chức năng thân não. Giãn đồng tử một bên cố định là dấu hiệu gợi ý tụt não qua lều (chèn ép dây III).</td></tr>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">CT scan sọ não</td><td class="px-6 py-4">Là "tiêu chuẩn vàng" trong cấp cứu. Nhanh chóng phát hiện máu tụ, dập não, phù não, gãy xương.</td></tr>
+                            <tr class="bg-slate-50 hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Quy tắc CT cho CTSN nhẹ</td><td class="px-6 py-4"><b>Canadian CT Head Rule & New Orleans Criteria:</b> Các bộ quy tắc giúp quyết định bệnh nhân nào bị CTSN nhẹ cần chụp CT, tránh phơi nhiễm tia X không cần thiết. Các yếu tố nguy cơ cao bao gồm: GCS < 15, nghi vỡ sọ, nôn ≥ 2 lần, tuổi ≥ 65.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Section IV: Các loại tổn thương cụ thể -->
+            <section id="ton-thuong-cu-the" class="content-card p-6">
+                 <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                    <svg class="h-8 w-8 mr-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5V7.5M15.75 5.25v14.25M15.75 5.25a1.125 1.125 0 011.125-1.125M15.75 5.25v-1.5a1.125 1.125 0 011.125-1.125h.008a1.125 1.125 0 011.125 1.125v1.5m-3.375 0a1.125 1.125 0 00-1.125-1.125h-1.5a1.125 1.125 0 00-1.125 1.125M12 12.75v6.75m0-6.75a1.125 1.125 0 011.125-1.125M12 12.75h-1.5a1.125 1.125 0 01-1.125-1.125V8.25m3.375 4.5a1.125 1.125 0 001.125-1.125V8.25m-3.375 3.375a1.125 1.125 0 011.125-1.125h1.5a1.125 1.125 0 011.125 1.125m-3.375 0V7.5M8.25 5.25v14.25M8.25 5.25a1.125 1.125 0 00-1.125-1.125M8.25 5.25v-1.5a1.125 1.125 0 00-1.125-1.125H6a1.125 1.125 0 00-1.125 1.125v1.5m3.375 0A1.125 1.125 0 016 4.125H4.875a1.125 1.125 0 01-1.125-1.125M4.875 3V7.5m0-4.5h1.125" />
+                    </svg>
+                    IV. Bảng Phân Loại Các Tổn Thương Nội Sọ
+                </h2>
+                <div class="table-responsive">
+                    <table class="w-full text-sm text-left text-slate-600">
+                        <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                            <tr>
+                                <th class="px-6 py-3">Loại Tổn Thương</th>
+                                <th class="px-6 py-3">Nguồn chảy máu / Cơ chế</th>
+                                <th class="px-6 py-3">Lâm sàng điển hình</th>
+                                <th class="px-6 py-3">Hình ảnh CT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Máu tụ ngoài màng cứng (EDH)</td><td class="px-6 py-4">Rách <b>động mạch</b> màng não giữa</td><td class="px-6 py-4">"Khoảng tỉnh" (Lucid Interval), sau đó hôn mê nhanh, giãn đồng tử cùng bên.</td><td class="px-6 py-4">Tăng tỷ trọng, hình <b>thấu kính hai mặt lồi</b>.</td></tr>
+                            <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Máu tụ dưới màng cứng cấp (aSDH)</td><td class="px-6 py-4">Rách <b>tĩnh mạch</b> cầu</td><td class="px-6 py-4">Hôn mê ngay từ đầu, thường kèm dập não nặng. Tiên lượng xấu.</td><td class="px-6 py-4">Tăng tỷ trọng, hình <b>liềm</b>.</td></tr>
+                            <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Máu tụ dưới màng cứng mạn (cSDH)</td><td class="px-6 py-4">Chảy máu tĩnh mạch từ từ, dịch hóa</td><td class="px-6 py-4">Người già, triệu chứng mơ hồ, tiến triển chậm (lú lẫn, yếu người).</td><td class="px-6 py-4">Giảm tỷ trọng (đen), hình liềm.</td></tr>
+                            <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Dập não (Contusion) / Máu tụ trong não (ICH)</td><td class="px-6 py-4">Va đập trực tiếp (Coup-Contrecoup)</td><td class="px-6 py-4">Dấu hiệu thần kinh khu trú, tùy vị trí.</td><td class="px-6 py-4">Vùng "muối tiêu" (tăng xen kẽ giảm tỷ trọng).</td></tr>
+                             <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold text-slate-900">Tổn thương sợi trục lan tỏa (DAI)</td><td class="px-6 py-4">Lực xé/xoay</td><td class="px-6 py-4">Hôn mê sâu ngay lập tức, kéo dài.</td><td class="px-6 py-4">CT có thể bình thường hoặc có các đốm xuất huyết nhỏ. MRI nhạy hơn nhiều.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- Section V: Điều trị (UPDATED) -->
+            <section id="dieu-tri" class="content-card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                    <svg class="h-8 w-8 mr-3 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 4.5l7.5 7.5-7.5 7.5m-6-15l7.5 7.5-7.5 7.5" />
+                    </svg>
+                    V. Tiếp Cận Điều Trị Toàn Diện
+                </h2>
+                <div class="space-y-8">
+                    <!-- Hồi sức ban đầu -->
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-800 border-b-2 border-blue-200 pb-2 mb-3">1. Hồi sức ban đầu (Nguyên tắc ATLS)</h3>
+                        <div class="pl-4 text-slate-700 space-y-2">
+                            <p><b class="text-slate-900">A (Airway):</b> Đảm bảo đường thở thông thoáng, bất động cột sống cổ. Chỉ định đặt NKQ khi GCS ≤ 8.</p>
+                            <p><b class="text-slate-900">B (Breathing):</b> Cung cấp oxy, duy trì SpO₂ > 90%.</p>
+                            <p><b class="text-slate-900">C (Circulation):</b> Chống tụt huyết áp (duy trì SBP > 100-110 mmHg), kiểm soát chảy máu ngoài sọ.</p>
+                        </div>
+                    </div>
+                    <!-- Điều trị nội khoa ICP -->
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-800 border-b-2 border-blue-200 pb-2 mb-3">2. Điều trị nội khoa tăng áp lực nội sọ (ICP) theo bậc</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-slate-50 rounded-lg"><p class="font-semibold text-slate-800">Các biện pháp nền tảng (Áp dụng cho mọi bệnh nhân CTSN nặng)</p><ul class="list-disc pl-6 mt-1 text-slate-600"><li>Nằm đầu cao 30°, giữ cổ thẳng.</li><li>An thần và giảm đau đầy đủ.</li><li>Duy trì thân nhiệt, đường huyết, natri máu bình thường.</li></ul></div>
+                            <div class="p-4 bg-sky-50 rounded-lg"><p class="font-semibold text-sky-800">Liệu pháp Bậc 1 (First Tier)</p><ul class="list-disc pl-6 mt-1 text-slate-600"><li><b>Dẫn lưu DNT:</b> Nếu có EVD, là lựa chọn hàng đầu, rút 3-5ml DNT/lần.</li><li><b>Liệu pháp thẩm thấu:</b><br>- <u>Mannitol 20%:</u> 0.25 - 1 g/kg bolus tĩnh mạch. Lưu ý: có thể gây tụt HA, suy thận.<br>- <u>Muối ưu trương (3% - 23.4%):</u> Bolus hoặc truyền duy trì. Ít gây tụt HA hơn Mannitol.</li></ul></div>
+                            <div class="p-4 bg-amber-50 rounded-lg"><p class="font-semibold text-amber-800">Liệu pháp Bậc 2 (Second Tier - Khi bậc 1 thất bại)</p><ul class="list-disc pl-6 mt-1 text-slate-600"><li><b>Tăng thông khí nhẹ:</b> Mục tiêu PaCO₂ 30-35 mmHg (chỉ dùng như biện pháp tạm thời, "cầu nối").</li><li><b>An thần sâu / Giãn cơ:</b> Cân nhắc dùng Propofol, Midazolam hoặc thuốc giãn cơ. Cần theo dõi huyết động chặt chẽ.</li></ul></div>
+                            <div class="p-4 bg-red-50 rounded-lg"><p class="font-semibold text-red-800">Liệu pháp Bậc 3 (Third Tier - ICP kháng trị)</p><ul class="list-disc pl-6 mt-1 text-slate-600"><li><b>Phẫu thuật mở sọ giải áp (Decompressive Craniectomy - DHC):</b> Biện pháp cứu vớt hiệu quả nhất.</li><li><b>Hôn mê do Barbiturate:</b> Dùng Pentobarbital. Gây ức chế tim mạch nặng.</li><li><b>Hạ thân nhiệt chỉ huy (TTM):</b> Mục tiêu 32-36°C. Hiệu quả giảm ICP nhưng không cải thiện kết quả lâu dài.</li></ul></div>
+                        </div>
+                    </div>
+                    <!-- Điều trị ngoại khoa -->
+                    <div>
+                        <h3 class="font-bold text-xl text-slate-800 border-b-2 border-blue-200 pb-2 mb-3">3. Bảng chỉ định phẫu thuật</h3>
+                        <div class="table-responsive">
+                            <table class="w-full text-sm text-left text-slate-600">
+                                <thead class="text-xs text-slate-700 uppercase bg-slate-100"><tr><th class="px-6 py-3">Loại tổn thương</th><th class="px-6 py-3">Chỉ định phẫu thuật chính (Theo BTF)</th><th class="px-6 py-3">Phương pháp</th></tr></thead>
+                                <tbody>
+                                    <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold">Máu tụ ngoài màng cứng (EDH)</td><td class="px-6 py-4">Thể tích > 30 cm³ HOẶC dày > 15mm HOẶC đè đẩy > 5mm. Mổ cấp cứu nếu GCS < 9 và có giãn đồng tử.</td><td class="px-6 py-4">Mở sọ lấy máu tụ (Craniotomy).</td></tr>
+                                    <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold">Máu tụ dưới màng cứng cấp (aSDH)</td><td class="px-6 py-4">Dày ≥ 10mm HOẶC đè đẩy ≥ 5mm.</td><td class="px-6 py-4">Mở sọ lấy máu tụ, thường kèm mở sọ giải áp.</td></tr>
+                                    <tr class="border-b hover:bg-slate-50 transition-colors duration-200"><td class="px-6 py-4 font-semibold">Dập não / Máu tụ trong não (ICH)</td><td class="px-6 py-4">Gây hiệu ứng khối tiến triển, tăng ICP kháng trị, hoặc GCS 6-8 có tổn thương thùy trán/thái dương > 20 cm³ và đè đẩy > 5mm.</td><td class="px-6 py-4">Mở sọ lấy não dập/máu tụ.</td></tr>
+                                     <tr class="bg-slate-50 border-b hover:bg-slate-100 transition-colors duration-200"><td class="px-6 py-4 font-semibold">Vỡ sọ lún</td><td class="px-6 py-4">Lún sâu hơn độ dày bản sọ, vỡ sọ hở, có máu tụ bên dưới, hoặc gây dấu thần kinh khu trú.</td><td class="px-6 py-4">Nâng xương lún, làm sạch vết thương.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Section VI: Biến chứng -->
+            <section id="bien-chung" class="content-card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                    <svg class="h-8 w-8 mr-3 text-green-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    VI. Biến chứng
+                </h2>
+                <div class="mt-2 pl-4 border-l-4 border-green-500 text-slate-700 space-y-2">
+                    <p><b>Sớm:</b> Tụt não, co giật sớm, rò DNT/viêm màng não, phù phổi thần kinh, DIC, đái tháo nhạt, SIADH.</p>
+                    <p><b>Muộn:</b> Giãn não thất, động kinh, cSDH, di chứng nhận thức - hành vi, hội chứng sau chấn động.</p>
+                </div>
+            </section>
+
+            <!-- Section VII: Tiên lượng -->
+            <section id="tien-luong" class="content-card p-6">
+                <h2 class="text-2xl font-bold mb-4 flex items-center text-slate-900">
+                    <svg class="h-8 w-8 mr-3 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
+                    VII. Tiên lượng
+                </h2>
+                <div class="mt-2 pl-4 border-l-4 border-amber-500 text-slate-700 space-y-2">
+                    <p><b>Các yếu tố tiên lượng xấu chính:</b></p>
+                    <ul class="list-disc pl-5">
+                        <li>Tuổi cao</li>
+                        <li>GCS ban đầu thấp</li>
+                        <li>Đồng tử giãn, cố định</li>
+                        <li>Tụt huyết áp hoặc thiếu oxy</li>
+                        <li>Phát hiện trên CT: xóa bể đáy, đè đẩy đường giữa > 5mm, tSAH, aSDH.</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button id="to-top-button" title="Go to top"
+        class="hidden fixed z-30 bottom-8 right-8 p-3 bg-blue-600 text-white rounded-full shadow-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300">
+        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 11l7-7 7 7M5 19l7-7 7 7" /></svg>
+    </button>
+    
+    <footer class="bg-slate-800 text-white mt-12">
+        <div class="container mx-auto px-6 py-6 text-center text-sm text-slate-400">
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for scroll to top button
+        const toTopButton = document.getElementById('to-top-button');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                toTopButton.classList.remove('hidden');
+            } else {
+                toTopButton.classList.add('hidden');
+            }
+        });
+        toTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // JavaScript for sidebar active link and scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#sidebar-nav a');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+
+                        const id = entry.target.getAttribute('id');
+                        const activeLink = document.querySelector(`#sidebar-nav a[href="#${id}"]`);
+                        
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        if (activeLink) {
+                            activeLink.classList.add('active');
+                        }
+                    }
+                });
+            }, { 
+                rootMargin: '-40% 0px -40% 0px' 
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
